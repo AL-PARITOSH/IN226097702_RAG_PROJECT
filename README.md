@@ -3,12 +3,12 @@
 A realistic AI customer support assistant powered by LangGraph, allowing users to upload specific PDFs dynamically at runtime and query them seamlessly using a context-aware Retrieval-Augmented Generation (RAG) system. No fixed local PDFs; everything is dynamic and workspace-isolated.
 
 ## Capabilities
-- 🔄 **Dynamic User Uploads**: Upload one or multiple PDFs at runtime.
-- 🔐 **Isolated Context Sessions**: Answers use only the currently active uploaded documents. ChromaDB collections are created dynamically per session ID.
-- 🌳 **LangGraph Orchestration**: Robust workflow routing (Input → Route/Intent → Retrieve Context → Evaluate → Generate/Clarify/Fallback/Escalate).
-- 🤔 **Trust-Aware Generation**: Fallback mechanisms prevent hallucinations outside of the uploaded contexts.
-- 🙋‍♂️ **HITL Architecture**: Automated requests for clarification on vague inputs and structured escalation for complex/legal/billing issues. Features a mock Human Reviewer dashboard in Streamlit.
-- 🖥️ **Streamlit GUI**: Interactive and easy to use.
+- **Dynamic User Uploads**: Upload one or multiple PDFs at runtime.
+- **Isolated Context Sessions**: Answers use only the currently active uploaded documents. ChromaDB collections are created dynamically per session ID.
+- **LangGraph Orchestration**: Robust workflow routing (Input → Route/Intent → Retrieve Context → Evaluate → Generate/Clarify/Fallback/Escalate).
+- **Trust-Aware Generation**: Fallback mechanisms prevent hallucinations outside of the uploaded contexts.
+- **HITL Architecture**: Automated requests for clarification on vague inputs and structured escalation for complex/legal/billing issues. Features a mock Human Reviewer dashboard in Streamlit.
+- **Streamlit GUI**: Interactive and easy to use.
 
 ## Folder Structure
 ```
@@ -22,9 +22,8 @@ project_root/
 │   ├── hitl/ (Escalation simulation)
 │   ├── ui/ (Streamlit interface)
 │   └── utils/
-├── uploads/
 ├── chroma_db/
-├── .env.example
+├── .env
 ├── requirements.txt
 └── README.md
 ```
@@ -67,3 +66,5 @@ streamlit run app/ui/streamlit_app.py
 6. **Escalation Case:** Ask *"I'm going to sue you for billing issues."*
     - LangGraph Route: `escalate`.
     - Outputs escalation warning and files a pending ticket in the Sidebar hits dashboard!
+
+## BY A.PARITOSH
